@@ -83,7 +83,7 @@ def patch_push_socket() -> None:
           // libsignal Network.setProxy — not by Proxy-Authorization.
           builder.proxyAuthenticator((route, response) ->
               response.request().newBuilder()
-                  .header("Proxy-Authorization", okhttp3.Credentials.basic(socksUser, socksPass))
+                  .header("Proxy-Authorization", "Basic " + java.util.Base64.getEncoder().encodeToString((socksUser + ":" + socksPass).getBytes(java.nio.charset.StandardCharsets.UTF_8)))
                   .build());
         }
       } else if (proxy.isPresent()) {
@@ -170,7 +170,7 @@ def patch_websocket() -> None:
           String socksPass = SignalSocksHolder.getPassword() != null ? SignalSocksHolder.getPassword() : "";
           clientBuilder.proxyAuthenticator((route, response) ->
               response.request().newBuilder()
-                  .header("Proxy-Authorization", okhttp3.Credentials.basic(socksUser, socksPass))
+                  .header("Proxy-Authorization", "Basic " + java.util.Base64.getEncoder().encodeToString((socksUser + ":" + socksPass).getBytes(java.nio.charset.StandardCharsets.UTF_8)))
                   .build());
         }
       } else if (signalProxy.isPresent()) {
@@ -210,7 +210,7 @@ def patch_url_extensions() -> None:
       val socksPass = SignalSocksHolder.getPassword().orEmpty()
       builder.proxyAuthenticator { _, response ->
         response.request.newBuilder()
-          .header("Proxy-Authorization", okhttp3.Credentials.basic(socksUser, socksPass))
+          .header("Proxy-Authorization", "Basic " + java.util.Base64.getEncoder().encodeToString((socksUser + ":" + socksPass).toByteArray(Charsets.UTF_8)))
           .build()
       }
     }
