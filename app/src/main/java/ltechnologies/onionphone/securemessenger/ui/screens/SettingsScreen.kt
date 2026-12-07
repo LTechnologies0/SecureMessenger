@@ -34,6 +34,7 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import ltechnologies.onionphone.securemessenger.BuildConfig
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -314,7 +315,7 @@ fun SettingsScreen(
             HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
             ListItem(
                 headlineContent = { Text("SecureMessenger") },
-                supportingContent = { Text("1.0.17 · Tor-only multi-protocole") },
+                supportingContent = { Text("${BuildConfig.VERSION_NAME} · Tor-only multi-protocol") },
             )
         }
     }

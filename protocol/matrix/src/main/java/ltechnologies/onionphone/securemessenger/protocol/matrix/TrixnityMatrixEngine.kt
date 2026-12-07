@@ -304,7 +304,7 @@ class TrixnityMatrixEngine(
             url = "jdbc:h2:$dbFile;CIPHER=AES;DB_CLOSE_DELAY=-1;MODE=PostgreSQL",
             driver = "org.h2.Driver",
             user = "sm",
-            password = "$h2Password $h2Password",
+            password = h2Password,
         )
         return createExposedRepositoriesModule(database)
     }

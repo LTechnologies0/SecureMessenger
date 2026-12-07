@@ -65,6 +65,7 @@ fun AccountsScreen(
     var ircUseSasl by remember { mutableStateOf(true) }
     var statusMessage by remember { mutableStateOf<String?>(null) }
     val accounts by viewModel.accounts.collectAsState()
+    val proxyStatus by viewModel.proxyStatus.collectAsStateWithLifecycle()
 
     // Registration-only state, kept separate from the login form above.
     var regServer by remember { mutableStateOf("") }
@@ -126,7 +127,7 @@ fun AccountsScreen(
                 instructions = step.prompt,
                 socksHost = socksHost,
                 socksPort = socksPort,
-                routeViaTor = viewModel.proxyStatus.value.config.torRequired,
+                routeViaTor = proxyStatus.config.torRequired,
                 onContinue = {},
                 onDismiss = {
                     matrixSsoStep = null
@@ -174,7 +175,7 @@ fun AccountsScreen(
             instructions = pending.instructions,
             socksHost = socksHost,
             socksPort = socksPort,
-            routeViaTor = viewModel.proxyStatus.value.config.torRequired,
+            routeViaTor = proxyStatus.config.torRequired,
             onContinue = {
                 val sessionId = pending.sessionId
                 webViewState = null
